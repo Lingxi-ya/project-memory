@@ -1,89 +1,89 @@
-# 项目记忆文件模板
+# Project memory file templates
 
-默认在项目根目录建立以下文件。项目已有对应文档时复用原位置，在 `AGENTS.md` 记录实际入口。模板中只保留适用栏目，工作中的未知项按需标明待确认、待验证或待核实。
+Create these files at the project root by default. Reuse existing equivalent documents in their current locations and record the actual paths in `AGENTS.md`. Keep only applicable sections. Mark unknown items as awaiting a decision, verification, or confirmation as appropriate.
 
 ## AGENTS.md
 
-创建时写入已知的长期规则。已有文件时保留原有内容和约束，合并一段简短的项目记忆约定。可用以下文字，按实际文件名调整。
+Record known long-term rules when creating the file. If it already exists, preserve its rules and constraints and merge a short project memory section. Adapt this example to the actual file paths and the language of the existing guidance.
 
 ```markdown
-## 项目记忆
+## Project memory
 
-- 开始或继续项目工作，以及长聊天压缩后重新对齐时，先读 `PROJECT.md` 和 `STATUS.md`。有多条任务线时检查 `TASKS.md`。决策和实验按需查 `LOG.md` 与 `EXPERIMENTS.md`。
-- 阶段通过验证、需求或决策变化、取得重要实验结果、阻塞变化或准备换聊天时，按 `project-memory` Skill 更新项目记录。如果 Skill 暂不可用，仍记录变化、验证证据和下一步。
-- 用户最新明确确认的要求优先于旧记录。继续项目时先核对相关产物和工作位置，然后推进明确且已授权的下一步。
-- 有待决策或待批准的步骤时，在状态中记下影响范围和恢复条件。独立且已获授权的工作继续推进。
+- Read `PROJECT.md` and `STATUS.md` before starting or resuming project work and when reorienting after context compaction. Consult `TASKS.md` for multiple active tasks and look up relevant decisions and experiments in `LOG.md` and `EXPERIMENTS.md`.
+- Use the `project-memory` skill to update project records after a verified milestone, a requirement or decision change, an important experiment result, a change in blockers, or before handing off to another chat. If the skill is unavailable, record what changed, the verification evidence, and the next step.
+- Follow the user's latest explicitly confirmed requirements. When resuming, verify the relevant artifacts and working location before taking the next authorized step.
+- Record the affected steps and conditions for resuming when a decision or approval is pending. Continue independent work that is already authorized.
 ```
 
 ## PROJECT.md
 
 ```markdown
-# 项目
+# Project
 
-## 目标和交付物
+## Goals and deliverables
 
-## 已确认范围与约束
+## Confirmed scope and constraints
 
-## 验收标准
+## Acceptance criteria
 ```
 
 ## STATUS.md
 
-保持简短，反映最新状态。记录时间沿用项目当地时区。工作位置仅在影响恢复时填写，必要时包括主机、仓库、分支、工作树和基准版本。
+Keep the current status brief. Use the project's local time zone. Record the working location when it matters for resuming, including the host, repository, branch, worktree, or baseline revision as needed.
 
 ```markdown
-# 当前状态
+# Current status
 
-## 当前任务与阶段
+## Current task and stage
 
-## 最后一个已验证节点
+## Last verified milestone
 
-## 阻塞与待验证事项
+## Blockers and outstanding verification
 
-## 待确认事项与恢复条件
+## Pending decisions or approvals and conditions for resuming
 
-| 待确认事项 | 影响的步骤 | 恢复条件 |
+| Pending item | Affected steps | Condition for resuming |
 | --- | --- | --- |
 
-## 下一步及完成条件
+## Next step and completion criterion
 
-## 更新时间与工作位置
+## Last updated and working location
 ```
 
 ## TASKS.md
 
-存在多条任务线时使用。任务名称或编号保持稳定，供用户指定恢复。若已明确当前任务或优先级，写入相应条目。
+Use this file when there is more than one task track. Keep task names or IDs stable so users can select a task by name. Record the designated current task or priorities when they have been established.
 
 ```markdown
-# 任务
+# Tasks
 
-| 任务 | 状态 | 优先级 | 依赖 | 完成条件 | 下一步 |
+| Task | Status | Priority | Dependencies | Completion criteria | Next step |
 | --- | --- | --- | --- | --- | --- |
 ```
 
 ## LOG.md
 
-起始标题为 `# 项目日志`。按时间追加有后续价值的节点。一条记录可以覆盖同一节点上的进度和决策。后续推翻某项决定时，以新记录引用旧条目，并更新当前状态。
+Start with `# Project log`. Append significant milestones and decisions in chronological order. An entry can cover the progress and decision from the same milestone. When a decision is superseded, reference the earlier entry and update the current status.
 
 ```markdown
-## YYYY-MM-DD · 节点或决策标题
+## YYYY-MM-DD · Milestone or decision title
 
-- 变化或决定
-- 理由及依据
-- 结果或影响
-- 相关任务、用户要求或产物
+- Change or decision
+- Rationale and evidence
+- Outcome or impact
+- Related tasks, user requirements, or artifacts
 ```
 
 ## EXPERIMENTS.md
 
-有实验时创建，起始标题为 `# 实验记录`。每个重要实验使用可稳定引用的标题。结果与解释分别记录，复现实验所需的参数、数据版本、种子和环境按实际情况补齐。
+Create this file when the project has experiments and start it with `# Experiment records`. Give significant experiments stable headings. Record observations and interpretations separately. Include parameters, data versions, seeds, and environment details as needed for reproduction.
 
 ```markdown
-## YYYY-MM-DD · 实验标题
+## YYYY-MM-DD · Experiment title
 
-- 问题与对应任务
-- 版本、输入、参数和环境
-- 复现方法
-- 实际结果及产物位置
-- 结论、局限及后续影响
+- Question and related task
+- Version, inputs, parameters, and environment
+- Reproduction steps
+- Observed results and artifact locations
+- Conclusions, limitations, and impact on future work
 ```

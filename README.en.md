@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-`project-memory` is a Codex skill that records project goals, current progress, decision rationale, and important experiment results in project files. When you switch chats, open a new chat in the same project and enter `$project-memory 继续`. Codex checks the records against the actual work and picks up from the first actionable step.
+`project-memory` is a Codex skill that records project goals, current progress, decision rationale, and important experiment results in project files. When you switch chats, open a new chat in the same project and enter `$project-memory continue`. Codex checks the records against the actual work and picks up from the first actionable step.
 
 ## Installation
 
@@ -27,14 +27,16 @@ Open **the project you want to manage** in Codex. Copy the prompt for the operat
 
 | Operation | Prompt | What Codex does |
 | --- | --- | --- |
-| Initialize | `$project-memory 初始化` | Creates any missing project goals, status, and log files, writes the first checkpoint, and adds project memory guidance to `AGENTS.md`. It preserves existing rules and reuses equivalent documents. |
-| Save | `$project-memory 保存` | Checks existing work and verification results, then records what changed, what needs a decision or approval, and what to do next. Use it after a milestone, a requirement change, an important experiment result, or before switching chats. |
-| Check | `$project-memory 检查` | Performs a read-only check of the records, working location, artifacts, and verification evidence. Reports the next actionable step, results that need rechecking, and what would clear any blockers. |
-| Continue | `$project-memory 继续` | Checks the active task, artifacts, and verification evidence, then takes the first authorized step whose prerequisites are met. Steps that require approval stay pending. |
+| Initialize | `$project-memory initialize` | Creates any missing project goals, status, and log files, writes the first checkpoint, and adds project memory guidance to `AGENTS.md`. It preserves existing rules and reuses equivalent documents. |
+| Save | `$project-memory save` | Checks existing work and verification results, then records what changed, what needs a decision or approval, and what to do next. Use it after a milestone, a requirement change, an important experiment result, or before switching chats. |
+| Check | `$project-memory check` | Performs a read-only check of the records, working location, artifacts, and verification evidence. Reports the next actionable step, results that need rechecking, and what would clear any blockers. |
+| Continue | `$project-memory continue` | Checks the active task, artifacts, and verification evidence, then takes the first authorized step whose prerequisites are met. Steps that require approval stay pending. |
 
-If there are several tasks, you can add the task name after `检查` (check) or `继续` (continue), for example `$project-memory 继续 Sample review`. If you omit the name, Codex uses the designated current task or the only task ready to resume. If several tasks are plausible, it asks you to choose.
+If there are several tasks, you can add the task name after `check` or `continue`, for example `$project-memory continue Sample review`. If you omit the name, Codex uses the designated current task or the only task ready to resume. If several tasks are plausible, it asks you to choose.
 
-For example, suppose you raise the acceptance threshold from 64 to 96 and require approval before publishing. Enter `$project-memory 保存` to record the change. Then open a new chat in the same project and enter `$project-memory 继续`. Codex checks the existing samples against 96 and leaves publishing pending your approval.
+For example, suppose you raise the acceptance threshold from 64 to 96 and require approval before publishing. Enter `$project-memory save` to record the change. Then open a new chat in the same project and enter `$project-memory continue`. Codex checks the existing samples against 96 and leaves publishing pending your approval.
+
+Existing project records can stay in their current language. You can use task names in that language with the English commands.
 
 ## Project memory files
 

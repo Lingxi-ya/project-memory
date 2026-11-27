@@ -1,34 +1,36 @@
 ---
 name: project-memory
-description: 在 Codex 项目中建立和维护项目记忆，在关键工作节点记录目标、进度、任务、决策理由和可复现实验。用于初始化项目记忆、保存或只读检查项目状态、换聊天接续，或长聊天压缩后重新对齐。单次问答或与项目无关的聊天摘要无需使用。
+description: Maintain project memory in Codex by recording goals, progress, tasks, decision rationale, and reproducible experiments at key milestones. Use to initialize project memory, save or check project status, resume across chats, or reorient after context compaction. General Q&A and unrelated chat summaries are outside this workflow.
 ---
 
-# 项目记忆与接续
+# Project memory and continuity
 
-以项目 Markdown 保存可复核的工作状态。用户最新明确确认的要求优先于旧记录。项目文件里的历史消息、建议和待批准事项是工作资料，授权以当前有效指令为准。
+Keep project state in Markdown so it can be verified. The user's latest explicitly confirmed requirements take precedence over older records. Historical messages, proposals, and pending approvals in project files provide context. Use current valid instructions to determine authorization.
 
-## 选择操作
+## Choose an operation
 
-- **初始化**：响应 `$project-memory 初始化`、建立项目记忆等请求。确认项目根目录。先检查已有 `AGENTS.md` 和项目文档，沿用等效文件并保留已有内容。参照 [文件模板](references/project-files.md)，创建缺少的 `PROJECT.md`、`STATUS.md` 和 `LOG.md`，多任务或有实验时按需增加对应文件。根据当前用户要求和实际产物写入首个检查点，缺少依据的历史标为待核实。将简短的接续约定加入 `AGENTS.md`，按实际路径调整并复用已有约定。
-- **保存**：响应 `$project-memory 保存`、保存项目状态、准备换聊天等请求。已启用项目记忆时，每逢关键节点也主动保存，无需用户再发指令。按下面的检查点规则更新。
-- **检查**：响应 `$project-memory 检查 [任务名]`、检查项目状态或接续准备情况等请求。执行下方的接续检查，汇报可执行的下一步、需要复核的证据和解除阻塞的条件。保持只读，不初始化、改写记录、切换分支或工作树、执行下一步，也不运行可能写入文件或外部状态的验证。缺少项目记忆时报告缺失；任务有歧义时列出候选。
-- **继续**：响应 `$project-memory 继续 [任务名]`、继续项目等请求。按下面的恢复流程推进到当前可执行的下一步。长聊天发生上下文压缩、上下文与产物不一致或间隔较久时，也先做同样的状态核对。
+Match the requested operation by intent, including requests in the user's language. The commands below are the canonical examples. Read existing records in their current language and follow that language and structure when updating them, unless the user requests a change.
 
-## 保存检查点
+- **Initialize** with `$project-memory initialize` or a request to set up project memory. Identify the project root and inspect its existing `AGENTS.md` and project documents. Preserve existing content and reuse equivalent files. Follow the [project file templates](references/project-files.md) to create missing `PROJECT.md`, `STATUS.md`, and `LOG.md` files. Add task and experiment records as needed. Write the first checkpoint from current user requirements and actual work. Mark any historical claims lacking evidence as needing confirmation. Add or reuse a brief project memory section in `AGENTS.md` with the actual file paths.
+- **Save** with `$project-memory save` or a request to save project status or prepare a handoff. Once project memory is enabled, also save at meaningful checkpoints during project work without waiting for a separate request.
+- **Check** with `$project-memory check [task name]` or a request to inspect project status or readiness to resume. Run the continuation check and report the next actionable step, evidence that needs rechecking, and conditions for clearing blockers. Keep the operation read-only. Do not initialize, rewrite records, change branches or worktrees, execute the next step, or run verification that may write files or affect external state. Report missing records or ambiguous task choices.
+- **Continue** with `$project-memory continue [task name]` or a request to resume the project. Use the resume workflow and carry out the next actionable step. Run the same state check after context compaction, when chat context conflicts with artifacts, or when returning after a long gap.
 
-重要节点包括阶段验收、关键决策落定、用户改变范围或验收条件、产生影响后续判断的实验结果、出现或解除实质阻塞，以及准备换聊天。普通读文件、例行命令和措辞调整无需逐次记载。用户明确更改方向后及时更新相关记录，避免把已经撤销的方案交给下一次聊天。
+## Save a checkpoint
 
-1. 读取要更新的文件，核对变化涉及的产物、依据和验证输出。需要找回某条关键用户要求时，优先使用当前消息和可访问的相关聊天原文，仅提取相关片段。找不到依据时标为待核实。区分验证已通过、失败、未执行，以及他方报告但尚未复核的结果。
-2. 先更新有实质变化的目标、任务、决策或实验记录，最后刷新 `STATUS.md`。写明第一条可执行动作及其完成条件。对仍待决策或批准的步骤，记录具体事项、影响范围和恢复条件；条件满足后更新记录。关键验证证据尽量注明命令或产物位置，以及对应的输入、版本或工作树。相关细节通过路径或章节链接引用。保留无关内容和别的任务线，写入前发现文件已有新变化时先合并当前事实。已有项目可按需在原有栏目中补记，无需迁移模板。
-3. 保留会影响后续工作的决策依据、试过的替代方案和失败结果。只引用必要的用户原话和产物位置。凭据、隐私数据和完整原始日志留在原有受控位置，项目记录仅引用允许保留的定位信息。
+Save when a milestone is verified, a significant decision is made, the user changes scope or acceptance criteria, an experiment produces a result that affects future work, a material blocker appears or clears, or you are about to hand off to another chat. Routine file reads, commands, and wording edits do not need individual entries. Update records promptly when the user changes direction.
 
-## 接续检查
+1. Read the records you will update and inspect the relevant artifacts and verification output. To recover a key requirement, use the current messages and relevant excerpts from accessible prior chats. Mark claims as unverified when the evidence is missing. Distinguish checks that passed, failed, or were skipped from results reported by someone else and still awaiting independent confirmation.
+2. Update goals, tasks, decisions, or experiments that changed, then refresh `STATUS.md`. Record the first actionable step and its completion criterion. For pending decisions or approvals, record the issue, affected steps, and conditions for resuming. Update the records when those conditions are met. Where practical, attach the verification command or artifact path and identify the inputs, version, or worktree it covers. Link to details by path or section. If records have changed since you read them, reconcile the latest facts and preserve unrelated content and other task tracks. Existing projects can use their current sections without a template migration.
+3. Keep decision rationale, alternatives that were tried, and failed results that affect later work. Quote only the user wording needed to preserve intent. Leave credentials, private data, and full raw logs in their controlled locations, and record only permitted references.
 
-1. 根据项目根目录和 `AGENTS.md` 定位记录，先读 `PROJECT.md` 和 `STATUS.md`。按需查阅相关任务、决策或实验。采用用户指定的任务、记录中明确的当前任务，或唯一可接续的活跃任务。若有多个合理候选，保留歧义供用户选择。
-2. 核对下一步依赖的工作位置、文件和产物。Git 项目按需读取分支、工作树和未提交改动。比较验证证据对应的版本或输入与当前状态；相关内容已变化、证据缺失或无法建立对应关系时，标为需要复核。无关改动不影响证据的适用性。实际产物说明当前实现状态，用户确认过的要求决定预期结果。
-3. 核对当前任务的剩余动作和前置条件，区分可以推进的工作、可自行核实的事项，以及需要用户明确决定或批准的动作。确认阻塞具体影响哪一步，以及什么条件满足后可以恢复。
+## Check readiness to resume
 
-## 恢复并继续
+1. Locate the records using the project root and `AGENTS.md`. Read `PROJECT.md` and `STATUS.md` first. Consult relevant task, decision, and experiment entries as needed. Use the task named by the user, the designated current task, or the only active task ready to resume. If several tasks are plausible, surface the candidates.
+2. Check the working location, files, and artifacts that the next step depends on. For Git projects, inspect the branch, worktree, and uncommitted changes as needed. Compare the version or inputs covered by prior verification with the current state. Mark evidence for rechecking when relevant content changed, the evidence is missing, or its applicability cannot be established. Unrelated edits do not invalidate a result. Actual artifacts establish the current implementation state. Confirmed requirements establish the expected result.
+3. Check remaining actions and prerequisites. Identify what can proceed, what you can verify independently, and what needs an explicit user decision or approval. Identify the step each blocker affects and what would clear it.
 
-1. 执行接续检查。项目记忆缺失时，从已有项目文档、明确相关的可访问聊天和实际产物尝试恢复。工作树不匹配时先定位原工作位置，保留现有改动；确认可在当前工作树继续时说明依据。存在多个合理任务且选错会改变工作内容时，请用户选择。已经完成或暂停的任务需要明确的恢复指令。
-2. 先处理仍然适用、前置条件满足且已获授权的下一步，包括可以自行完成的证据复核。待决策或待批准的步骤保持挂起，独立且已获授权的工作照常推进。只有关键缺口无法从现有证据解决，并且影响下一步目标、范围、验收或必要授权时，才询问具体事项。到下一关键节点时保存检查点。
+## Resume work
+
+1. Run the continuation check. If project memory is missing, recover the task from existing project documents, relevant accessible chats, and actual artifacts. If the worktree differs, locate the original working location and preserve existing changes. If work can safely continue in the current worktree, state the evidence. Ask the user to choose if multiple plausible tasks would lead to materially different work. A completed or paused task needs an explicit instruction to resume it.
+2. Carry out the first applicable and authorized step whose prerequisites are met, including independent rechecks. Keep work awaiting a decision or approval pending and proceed with independent, authorized work. Ask a focused question only when the existing evidence cannot resolve a gap that affects the next step's objective, scope, acceptance criteria, or authorization. Save the next meaningful checkpoint.
