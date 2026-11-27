@@ -1,5 +1,7 @@
 # project-memory · Codex 项目记忆与接续
 
+简体中文 | [English](README.en.md)
+
 `project-memory` 是一个 Codex Skill。它把项目目标、当前进度、决策理由和重要实验结果写入项目文件。换聊天时，在同一个项目里输入 `$project-memory 继续`，Codex 会核对记录和实际产物，从第一个可以执行的步骤接着做。
 
 ## 安装
