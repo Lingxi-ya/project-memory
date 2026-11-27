@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目记忆与接续"
+  short_description: "记录项目进度、决策理由与实验结果，换聊天后继续当前任务"
+  default_prompt: "$project-memory 继续"
